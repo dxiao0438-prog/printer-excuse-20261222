@@ -1,20 +1,21 @@
-import os
+"""One-line printer excuse entry: writes the sentence to /output/entry.txt."""
 
-LINE = (
+SENTENCE = (
     "Sorry, I jammed again because the file says final_FINAL_v9 "
     "and you are already late; even my rollers can smell a lie."
 )
 
 
+def write_sentence(path):
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(SENTENCE + "\n")
+
+
 def main():
     try:
-        os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(LINE + "\n")
+        write_sentence("/output/entry.txt")
     except OSError:
-        with open("./entry.txt", "w", encoding="utf-8") as f:
-            f.write(LINE + "\n")
+        write_sentence("./entry.txt")
 
 
 if __name__ == "__main__":
